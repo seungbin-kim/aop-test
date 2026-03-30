@@ -190,13 +190,13 @@ Bean 등록 단계에서는 분명히 `sqlSessionTemplate`이 존재합니다.
 
 ![img_3.png](image/img_3.png)
 
-디버거에서 `badDao` (실제 타입: `BadDao$$SpringCGLIB$$0`)를 펼쳐보면 `CGLIB$CALLBACK_0` ~ `CGLIB$CALLBACK_6` 콜백 배열과 함께 **`sqlSessionTemplate = null`** 이 보입니다. 분명히 주입된 Bean인데 프록시 인스턴스의 필드에는 존재하지 않습니다.
+디버거에서 `badDao` (실제 타입: `BadDao$$SpringCGLIB$$0`)를 펼쳐보면 `CGLIB$CALLBACK_0` ~ `CGLIB$CALLBACK_6` 콜백 배열과 함께 **`sqlSessionTemplate = null`** 이 보입니다.
 
 그렇다면 Bean은 어디 있을까요? `CGLIB$CALLBACK_0`(`DynamicAdvisedInterceptor`) 안을 펼쳐보면 찾을 수 있습니다.
 
 ![img_2.png](image/img_2.png)
 
-`CGLIB$CALLBACK_0` → `targetSource` → **`target = {BadDao@7673}`** 가 진짜 `BadDao` 인스턴스이고, 그 안의 `sqlSessionTemplate`에 Bean이 정상적으로 주입되어 있습니다.
+`CGLIB$CALLBACK_0` → `targetSource` → **`target = {BadDao@7673}`** 가 진짜 `BadDao` 인스턴스이고, 그 안의 `sqlSessionTemplate`에 정상적으로 주입되어 있습니다.
 
 단지 **프록시 인스턴스에서 실행되고 있을 뿐**, Bean은 타겟 객체에 정상적으로 주입되어 있습니다.
 
